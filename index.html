@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test</title>
+</head>
+<body>
+
+    <iframe
+  id="selektivvertragssuche-embed"
+  src="https://selekteasy.laeuft.one/embed/bkkvp"
+  width="100%"
+  height="100%"
+  frameborder="0"
+  style="border: none; overflow: hidden;"
+  allow="geolocation"
+  sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation allow-popups"
+></iframe>
+<script>
+  (function() {
+    window.addEventListener('message', function(e) {
+      if (e.data.type === 'OPEN_NEW_TAB') {
+        window.open(data.url, "_blank", "noopener,noreferrer");
+      }
+      if (e.data.type === 'embed-resize') {
+        var iframe = document.getElementById('selektivvertragssuche-embed');
+        if (iframe && e.data.height) {
+          iframe.style.minHeight = e.data.height + 'px';
+        }
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
